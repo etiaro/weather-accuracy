@@ -1,0 +1,48 @@
+{
+  "schema_version": "string",
+  "record_type": "string (enum: observation | forecast)",
+  "source": {
+    "provider": "string",
+    "model_or_network": "string",
+    "station_id": "string | null",
+    "station_name": "string | null"
+  },
+  "location": {
+    "lat": "number",
+    "lon": "number",
+    "elevation_m": "number | null"
+  },
+  "timestamps": {
+    "issued_at": "string (ISO-8601 UTC)",
+    "valid_at": "string (ISO-8601 UTC)",
+    "lead_time_hours": "integer"
+  },
+  "metrics": {
+    "temperature_c": "number | null",
+    "feels_like_c": "number | null",
+    "dew_point_c": "number | null",
+    "humidity_pct": "number | null",
+    "pressure_msl_hpa": "number | null",
+    "pressure_surface_hpa": "number | null",
+    "wind": {
+      "speed_ms": "number | null",
+      "gust_ms": "number | null",
+      "direction_deg": "integer | null"
+    },
+    "precipitation": {
+      "rate_mm_h": "number | null",
+      "accumulation_1h_mm": "number | null",
+      "probability_pct": "number | null"
+    },
+    "sky": {
+      "cloud_cover_pct": "integer | null",
+      "visibility_m": "integer | null",
+      "condition_code": "string (enum)"
+    },
+    "air_quality": {
+      "pm2_5_ug_m3": "number | null",
+      "pm10_ug_m3": "number | null"
+    }
+  },
+  "raw_payload_ref": "string | null"
+}

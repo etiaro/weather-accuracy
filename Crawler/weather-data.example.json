@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "record_type": "observation",
+  "source": {
+    "provider": "aviationweather.gov",
+    "model_or_network": "METAR",
+    "station_id": "EPWA",
+    "station_name": "Warsaw Chopin Airport"
+  },
+  "location": {
+    "lat": 52.1657,
+    "lon": 20.9671,
+    "elevation_m": 110
+  },
+  "timestamps": {
+    "issued_at": "2026-12-01T11:30:00Z",
+    "valid_at": "2026-12-01T11:30:00Z",
+    "lead_time_hours": 0
+  },
+  "metrics": {
+    "temperature_c": 2.0,
+    "feels_like_c": -1.4,
+    "dew_point_c": -1.0,
+    "humidity_pct": 80,
+    "pressure_msl_hpa": 1018.0,
+    "pressure_surface_hpa": 1004.2,
+    "wind": {
+      "speed_ms": 4.1,
+      "gust_ms": null,
+      "direction_deg": 240
+    },
+    "precipitation": {
+      "rate_mm_h": 0.0,
+      "accumulation_1h_mm": 0.0,
+      "probability_pct": null
+    },
+    "sky": {
+      "cloud_cover_pct": 75,
+      "visibility_m": 10000,
+      "condition_code": "cloudy"
+    },
+    "air_quality": {
+      "pm2_5_ug_m3": null,
+      "pm10_ug_m3": null
+    }
+  },
+  "raw_payload_ref": "METAR EPWA 011130Z 24008KT 9999 BKN025 02/M01 Q1018 NOSIG"
+}

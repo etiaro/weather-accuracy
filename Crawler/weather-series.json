@@ -1,0 +1,6 @@
+{
+  "schema_version": "string",
+  "horizon_minutes": "integer",
+  "resolution_minutes": "integer",
+  "weather-data": "weather-data.json object"
+}
