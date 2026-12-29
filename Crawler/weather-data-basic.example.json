@@ -1,8 +1,6 @@
 {
-  "schema_version": "1.1",
-  "record_type": "observation",
+  "record_type": "observation_actual",
   "acquisition_mode": "live",
-  "observation_type": "actual",
   "source": {
     "provider": "aviationweather.gov",
     "model_or_network": "METAR",
@@ -17,8 +15,7 @@
   "timestamps": {
     "issued_at": "2026-12-01T11:30:00Z",
     "valid_at": "2026-12-01T11:30:00Z",
-    "fetched_at": "2026-12-01T11:35:12Z",
-    "lead_time_hours": 0
+    "fetched_at": "2026-12-01T11:35:12Z"
   },
   "metrics": {
     "temperature_c": 2.0,
@@ -47,5 +44,5 @@
       "pm10_ug_m3": null
     }
   },
-  "raw_payload_ref": "METAR EPWA 011130Z 24008KT 9999 BKN025 02/M01 Q1018 NOSIG"
+  "raw_payload_ref": "raw/aviationweather/fetch-001.txt"
 }

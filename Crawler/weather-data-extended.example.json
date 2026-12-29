@@ -1,0 +1,26 @@
+{
+  "location": {
+    "country_code": "PL",
+    "city": "Warsaw",
+    "timezone": "Europe/Warsaw",
+    "station_type": "airport"
+  },
+  "quality": {
+    "status": "unknown",
+    "flags": [],
+    "missing_fields": {
+      "metrics.wind.gust_ms": "missing"
+    },
+    "derived_fields": ["metrics.feels_like_c"]
+  },
+  "metrics": {
+    "wind": {
+      "variable_direction": false
+    },
+    "sky": {
+      "ceiling_m": 762,
+      "weather_code_original": "BKN025",
+      "weather_code_system": "METAR"
+    }
+  }
+}

@@ -1,6 +1,17 @@
 {
-  "schema_version": "string",
-  "horizon_minutes": "integer",
-  "resolution_minutes": "integer",
-  "weather-data": "weather-data.json object"
+  "schema_version": "string (1.2)",
+  "fetch": {
+    "fetch_id": "string",
+    "endpoint": "string (without credentials or query parameters)",
+    "parser_version": "string",
+    "crawler_version": "string",
+    "http_status": "integer",
+    "response_time_ms": "integer",
+    "content_type": "string | null",
+    "response_size_bytes": "integer",
+    "retry_count": "integer"
+  },
+  "weather-data": [
+    "weather-data-basic.json object, optionally enriched with weather-data-extended.json fields"
+  ]
 }
