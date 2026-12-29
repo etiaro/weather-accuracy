@@ -1,6 +1,8 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "record_type": "observation",
+  "acquisition_mode": "live",
+  "observation_type": "actual",
   "source": {
     "provider": "aviationweather.gov",
     "model_or_network": "METAR",
@@ -15,6 +17,7 @@
   "timestamps": {
     "issued_at": "2026-12-01T11:30:00Z",
     "valid_at": "2026-12-01T11:30:00Z",
+    "fetched_at": "2026-12-01T11:35:12Z",
     "lead_time_hours": 0
   },
   "metrics": {

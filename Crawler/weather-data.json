@@ -1,6 +1,8 @@
 {
-  "schema_version": "string",
+  "schema_version": "string (e.g. 1.1)",
   "record_type": "string (enum: observation | forecast)",
+  "acquisition_mode": "string (enum: live | historical)",
+  "observation_type": "string | null (enum: actual | interpolated; null when record_type is forecast)",
   "source": {
     "provider": "string",
     "model_or_network": "string",
@@ -15,6 +17,7 @@
   "timestamps": {
     "issued_at": "string (ISO-8601 UTC)",
     "valid_at": "string (ISO-8601 UTC)",
+    "fetched_at": "string (ISO-8601 UTC)",
     "lead_time_hours": "integer"
   },
   "metrics": {
