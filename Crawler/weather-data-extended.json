@@ -1,0 +1,111 @@
+{
+  "source": {
+    "model_version": "string | null",
+    "provider_record_id": "string | null",
+    "wmo_id": "string | null",
+    "icao_id": "string | null"
+  },
+  "location": {
+    "country_code": "string (ISO 3166-1 alpha-2) | null",
+    "city": "string | null",
+    "timezone": "string (IANA) | null",
+    "station_type": "string | null",
+    "requested_lat": "number | null",
+    "requested_lon": "number | null",
+    "grid_lat": "number | null",
+    "grid_lon": "number | null",
+    "grid_elevation_m": "number | null"
+  },
+  "timestamps": {
+    "model_run_at": "string (ISO-8601 UTC) | null",
+    "published_at": "string (ISO-8601 UTC) | null"
+  },
+  "quality": {
+    "status": "string (enum: valid | suspect | invalid | unknown)",
+    "flags": ["string"],
+    "missing_fields": "object (field path to reason: unsupported | sensor_offline | missing | invalid | unknown)",
+    "derived_fields": ["string (field path)"]
+  },
+  "forecast": {
+    "model_resolution_km": "number | null",
+    "ensemble_member": "string | null",
+    "forecast_type": "string (enum: deterministic | ensemble_member | ensemble_mean | percentile | blended) | null",
+    "percentile": "number | null"
+  },
+  "measurement": {
+    "temperature_height_m": "number | null",
+    "wind_height_m": "number | null",
+    "wind_averaging_period_s": "integer | null",
+    "precipitation_probability_period_s": "integer | null",
+    "precipitation_threshold_mm": "number | null"
+  },
+  "metrics": {
+    "wet_bulb_temperature_c": "number | null",
+    "ground_temperature_c": "number | null",
+    "temperature_min_24h_c": "number | null",
+    "temperature_max_24h_c": "number | null",
+    "pressure_change_3h_hpa": "number | null",
+    "freezing_level_m": "number | null",
+    "cape_j_kg": "number | null",
+    "wind": {
+      "gust_direction_deg": "integer | null",
+      "variable_direction": "boolean | null",
+      "speed_80m_ms": "number | null",
+      "speed_100m_ms": "number | null",
+      "direction_100m_deg": "integer | null"
+    },
+    "precipitation": {
+      "type": "string | null",
+      "period_s": "integer | null",
+      "rain_mm": "number | null",
+      "snowfall_cm": "number | null",
+      "snow_depth_cm": "number | null",
+      "snow_water_equivalent_mm": "number | null",
+      "accumulation_3h_mm": "number | null",
+      "accumulation_6h_mm": "number | null",
+      "accumulation_24h_mm": "number | null",
+      "thunderstorm_probability_pct": "number | null",
+      "hail_probability_pct": "number | null"
+    },
+    "sky": {
+      "cloud_cover_low_pct": "integer | null",
+      "cloud_cover_mid_pct": "integer | null",
+      "cloud_cover_high_pct": "integer | null",
+      "cloud_base_m": "number | null",
+      "ceiling_m": "number | null",
+      "fog_probability_pct": "number | null",
+      "weather_code_original": "string | null",
+      "weather_code_system": "string | null"
+    },
+    "solar": {
+      "uv_index": "number | null",
+      "shortwave_radiation_w_m2": "number | null",
+      "direct_radiation_w_m2": "number | null",
+      "diffuse_radiation_w_m2": "number | null",
+      "sunshine_duration_s": "number | null"
+    },
+    "air_quality": {
+      "co_ug_m3": "number | null",
+      "no2_ug_m3": "number | null",
+      "so2_ug_m3": "number | null",
+      "o3_ug_m3": "number | null",
+      "aqi": "number | null",
+      "aqi_standard": "string | null"
+    }
+  },
+  "uncertainty": {
+    "temperature_c": {
+      "p10": "number | null",
+      "p50": "number | null",
+      "p90": "number | null",
+      "std_dev": "number | null"
+    },
+    "precipitation_exceedance": [
+      {
+        "threshold_mm": "number",
+        "period_s": "integer",
+        "probability_pct": "number"
+      }
+    ]
+  }
+}

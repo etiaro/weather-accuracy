@@ -1,0 +1,32 @@
+# Sekrety i lokalna konfiguracja
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# sbt / JVM
+target/
+**/project/target/
+**/project/project/
+logs/
+*.log
+RUNNING_PID
+
+# Domyślny katalog wynikowy crawlera
+/Crawler/data/
+
+# IDE / OS
+.idea/
+.bsp/
+.bloop/
+.metals/
+.vscode/
+*.iml
+.DS_Store
+
+# Generator danych testowych
+__pycache__/
+*.pyc
+weather-series.full.json
+weather-series.original.json
