@@ -1,0 +1,36 @@
+{
+  "schema_version": "string (1.2)",
+  "provider": "string",
+  "acquisition_mode": "string (enum: live | historical)",
+  "fetched_at": "string (ISO-8601 UTC)",
+  "raw_payload_ref": "string (relative path under raw/)",
+  "fetch": {
+    "fetch_id": "string (UTC YYYYMMDDTHHMMSSZ-<unique suffix>)",
+    "endpoint": "string (without credentials or query parameters)",
+    "crawler_version": "string",
+    "http_status": "integer",
+    "response_time_ms": "integer",
+    "content_type": "string | null",
+    "response_size_bytes": "integer",
+    "retry_count": "integer"
+  },
+  "request": {
+    "method": "string",
+    "parameters": "object (allowlisted non-secret parameters only)",
+    "locations": [
+      {
+        "station_id": "string | null",
+        "lat": "number | null",
+        "lon": "number | null"
+      }
+    ],
+    "start_at": "string (ISO-8601 UTC) | null",
+    "end_at": "string (ISO-8601 UTC) | null",
+    "variables": [
+      {
+        "name": "string",
+        "unit": "string | null"
+      }
+    ]
+  }
+}

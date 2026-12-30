@@ -2,6 +2,7 @@
 import argparse
 import json
 import math
+from copy import deepcopy
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -158,6 +159,79 @@ def basic_series(full, missing_data):
                             yield prediction
 
 
+# The mock provider accepts ordered variable groups and uses SI-style weather units.
+MOCK_VARIABLES = [
+    ("temperature_c", "°C"), ("feels_like_c", "°C"), ("dew_point_c", "°C"),
+    ("humidity_pct", "%"), ("pressure_msl_hpa", "hPa"), ("pressure_surface_hpa", "hPa"),
+    ("wind", None), ("precipitation", None), ("sky", None), ("air_quality", None),
+    ("ground_temperature_c", "°C"),
+]
+
+
+def json_bytes(data):
+    return (json.dumps(data, indent=2, allow_nan=False) + "\n").encode("utf-8")
+
+
+def write_archive(root, records, extended):
+    """Simulate one response per provider, station, UTC day and fetch time."""
+    root.mkdir(parents=True, exist_ok=True)
+
+    batches = {}
+    for item in records:
+        source, times = item["source"], item["timestamps"]
+        key = (source["provider"], source["station_id"], item["acquisition_mode"],
+               times["valid_at"][:10], times["fetched_at"])
+        batches.setdefault(key, []).append(item)
+
+    profile = "extended" if extended else "basic"
+    for index, (key, batch) in enumerate(batches.items(), 1):
+        provider, station, mode, _, fetched = key
+        timestamp = datetime.strptime(fetched, "%Y-%m-%dT%H:%M:%SZ")
+        fetch_id = f"{timestamp:%Y%m%dT%H%M%SZ}-{index:04d}"
+        ref = f"raw/{provider}/{fetch_id}.json"
+        path = root / ref
+        path.parent.mkdir(parents=True, exist_ok=True)
+        location = batch[0]["location"]
+        valid = [item["timestamps"]["valid_at"] for item in batch]
+        # Capture the same complete mock response for both converter profiles.
+        rows = []
+        for item in batch:
+            item["raw_payload_ref"] = ref
+            row = deepcopy(item)
+            add_extended_fields(row)
+            del row["raw_payload_ref"], row["acquisition_mode"], row["timestamps"]["fetched_at"]
+            del row["source"]["provider"]
+            rows.append(row)
+            if extended:
+                add_extended_fields(item)
+        body = json_bytes({"rows": rows})
+        fetch = {
+            "fetch_id": fetch_id, "endpoint": f"https://{provider}.invalid/weather",
+            "crawler_version": "mock-1", "http_status": 200, "response_time_ms": 125,
+            "content_type": "application/json", "response_size_bytes": len(body), "retry_count": 0,
+        }
+        meta = {
+            "schema_version": VERSION, "provider": provider, "acquisition_mode": mode,
+            "fetched_at": fetched, "raw_payload_ref": ref, "fetch": fetch,
+            "request": {
+                "method": "GET", "parameters": {"model": batch[0]["source"]["model_or_network"]},
+                "locations": [{"station_id": station, "lat": location["lat"], "lon": location["lon"]}],
+                "start_at": min(valid), "end_at": max(valid),
+                "variables": [{"name": name, "unit": unit} for name, unit in MOCK_VARIABLES],
+            },
+        }
+        path.write_bytes(body)
+        temporary = path.with_suffix(".meta.tmp")
+        temporary.write_bytes(json_bytes(meta))
+        temporary.replace(path.with_suffix(".meta.json"))
+        output = root / "normalized" / profile / provider / path.name
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_bytes(json_bytes({
+            "schema_version": VERSION, "fetch": {**fetch, "parser_version": "mock-1"},
+            "weather-data": batch,
+        }))
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--full", action="store_true", help="Generate all stations and seasons")
@@ -165,8 +239,14 @@ if __name__ == "__main__":
                         help="Include extended measurements and research fields alongside basic data")
     parser.add_argument("--no-missing-data", action="store_false", dest="missing_data",
                         help="Disable simulated gaps and missing metrics (complete coverage)")
-    parser.add_argument("output", type=Path)
+    parser.add_argument("--with-meta", action="store_true",
+                        help="Write raw responses, metadata and normalized batches to an empty directory")
+    parser.add_argument("output", type=Path, help="Series file or archive directory with --with-meta")
     options = parser.parse_args()
-    records = series(options.full, options.missing_data, options.extended)
-    payload = {"schema_version": VERSION, "weather-data": list(records)}
-    options.output.write_text(json.dumps(payload, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    if options.with_meta:
+        if options.output.exists() and (not options.output.is_dir() or any(options.output.iterdir())):
+            parser.error("--with-meta requires a new or empty output directory")
+        write_archive(options.output, basic_series(options.full, options.missing_data), options.extended)
+    else:
+        records = series(options.full, options.missing_data, options.extended)
+        options.output.write_bytes(json_bytes({"schema_version": VERSION, "weather-data": list(records)}))

@@ -1,4 +1,4 @@
-"""Check the two complementary record definitions and their fixtures."""
+"""Check record, series and fetch metadata contracts against generated fixtures."""
 import json
 import subprocess
 import sys
@@ -63,6 +63,62 @@ class ContractTests(unittest.TestCase):
             else:
                 self.assertEqual(value, enriched[key])
         self.assert_fields({k: enriched[k] for k in enriched.keys() - original.keys()}, extra)
+
+    def test_fetch_archive(self):
+        contract = read("weather-meta.json")
+        self.assertEqual(contract["fetch"], {
+            k: v for k, v in read("weather-series.json")["fetch"].items() if k != "parser_version"
+        })
+        with tempfile.TemporaryDirectory() as directory:
+            for profile in ("basic", "extended"):
+                root = Path(directory) / profile
+                command = [sys.executable, str(ROOT / "fixtures/generate.py"), "--with-meta", str(root)]
+                if profile == "extended":
+                    command.append("--extended")
+                subprocess.run(command, check=True)
+                paths = sorted(root.glob("raw/*/*.meta.json"))
+                self.assertEqual(len(paths), 4)
+                self.assertEqual(read(root / "raw/mock-stations/20261201T000000Z-0001.meta.json"),
+                                 read("weather-meta.example.json"))
+                count = 0
+                fetch_ids = set()
+                for path in paths:
+                    meta = read(path)
+                    self.assert_fields(meta, contract, required=True)
+                    fetch, request = meta["fetch"], meta["request"]
+                    for group in ("locations", "variables"):
+                        self.assertTrue(request[group])
+                        for entry in request[group]:
+                            self.assert_fields(entry, contract["request"][group][0], required=True)
+                    raw = root / meta["raw_payload_ref"]
+                    self.assertEqual(path, raw.with_suffix(".meta.json"))
+                    self.assertEqual(raw.stem, fetch["fetch_id"])
+                    stamp = meta["fetched_at"].replace("-", "").replace(":", "")
+                    self.assertRegex(raw.stem, rf"^{stamp}-[0-9]{{4,}}$")
+                    self.assertNotIn(raw.stem, fetch_ids)
+                    fetch_ids.add(raw.stem)
+                    self.assertEqual(raw.stat().st_size, fetch["response_size_bytes"])
+                    self.assertNotIn("?", fetch["endpoint"])
+                    if profile == "extended":
+                        for file in (raw, path):
+                            original = Path(directory) / "basic" / file.relative_to(root)
+                            self.assertEqual(file.read_bytes(), original.read_bytes())
+                    batch = read(root / "normalized" / profile / meta["provider"] / raw.name)
+                    self.assertTrue(batch["fetch"].pop("parser_version"))
+                    self.assertEqual(batch["fetch"], fetch)
+                    rows = read(raw)["rows"]
+                    self.assertEqual(len(rows), len(batch["weather-data"]))
+                    for row, item in zip(rows, batch["weather-data"]):
+                        count += 1
+                        self.assertIn("ground_temperature_c", row["metrics"])
+                        self.assertEqual("ground_temperature_c" in item["metrics"], profile == "extended")
+                        self.assertEqual(item["raw_payload_ref"], meta["raw_payload_ref"])
+                        self.assertEqual(item["acquisition_mode"], meta["acquisition_mode"])
+                        self.assertEqual(item["source"]["provider"], meta["provider"])
+                        self.assertEqual(item["timestamps"]["fetched_at"], meta["fetched_at"])
+                        self.assertLessEqual(request["start_at"], item["timestamps"]["valid_at"])
+                        self.assertLessEqual(item["timestamps"]["valid_at"], request["end_at"])
+                self.assertEqual(count, 14)
 
     def test_generator_profiles(self):
         basic = read("weather-data-basic.json")
