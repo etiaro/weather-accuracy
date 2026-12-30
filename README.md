@@ -2,6 +2,8 @@
 
 Aplikacja webowa służąca do automatycznego gromadzenia prognoz pogody z zewnętrznych dostawców, zestawiania ich z rzeczywistymi odczytami ze stacji meteorologicznych oraz statystycznej oceny trafności przewidywań.
 
+**W projekcie wykorzystamy wyłącznie darmowe źródła danych pogodowych.**
+
 Repozytorium projektu: [github.com/etiaro/weather-accuracy](https://github.com/etiaro/weather-accuracy)
 
 ---
@@ -30,8 +32,8 @@ Projekt został podzielony na pięć głównych modułów odpowiedzialnych za ko
 
 | Moduł | Opis i odpowiedzialność | Osoba odpowiedzialna |
 | :--- | :--- | :--- |
-| **Crawler prognoz (API)** | Cykliczne odpytywanie zewnętrznych API pogodowych, normalizacja odpowiedzi oraz zapisywanie prognoz wraz z sygnaturą czasu utworzenia i horyzontem prognozy. | **Kuba** |
-| **Crawler stacji pomiarowych** | Pobieranie rzeczywistych obserwacji meteorologicznych ze stacji pomiarowych dla wybranych miast i parametrów. | **Kuba** |
+| **Crawler prognoz i obserwacji** | Pobieranie wszystkich dostępnych danych z API i archiwizacja surowych odpowiedzi wraz z metadanymi. | **Kuba** |
+| **Konwerter danych pogodowych** | Odczyt archiwum bez dostępu do sieci i zapis ujednoliconych serii JSON. Najpierw zakres `basic`, docelowo także `extended`. | **Kuba** |
 | **Obsługa bazy danych i model danych** | Projekt schematu bazy danych, migracje, warstwa dostępu do danych (DAO/Repository) oraz zapewnienie spójności parowania prognoz z odczytami rzeczywistymi. | **Mikołaj** |
 | **Analiza danych i silnik metryk** | Implementacja algorytmów obliczających błędy **MAE** i **RMSE** oraz agregacja wyników do rankingów (miasto, czas, parametr, pora roku). | **Mikołaj / Denis** |
 | **Wizualizacja i frontend** | Interfejs użytkownika w oparciu o Play Framework, prezentacja rankingów, tabel porównawczych oraz wykresów trafności prognoz. | **Denis** |
@@ -43,7 +45,7 @@ Projekt został podzielony na pięć głównych modułów odpowiedzialnych za ko
 ## Kluczowe funkcjonalności
 
 1. **Akwizycja danych:**
-   * Obsługa wielu źródeł prognoz (np. OpenWeatherMap, WeatherAPI, IMGW).
+   * Obsługa wielu źródeł prognoz (np. Open-Meteo, MET Norway, WeatherAPI, OpenWeatherMap) oraz stacji pomiarowych (np. IMGW, Aviation Weather Center, IEM).
    * Zbieranie kluczowych parametrów: temperatura, opady, prędkość wiatru, ciśnienie atmosferyczne, zachmurzenie.
 2. **Weryfikacja i metryki błędów:**
    * **MAE (Średni błąd bezwzględny):** $\text{MAE} = \frac{1}{n} \sum_{i=1}^{n} |y_i - \hat{y}_i|$ — mierzy przeciętną wielkość błędu w jednostkach danego parametru.
@@ -63,11 +65,18 @@ Projekt został podzielony na pięć głównych modułów odpowiedzialnych za ko
 
 ---
 
+## Struktura projektu
+
+* [Dane testowe](Crawler/fixtures/README.md) — gotowy szereg JSON, generator i oczekiwane wyniki MAE, RMSE oraz bias.
+* [`Crawler/`](Crawler/README.md) — specyfikacja formatu danych, katalog i macierz API pogodowych oraz dokumentacja planowania crawlera.
+
+---
+
 ## Uruchomienie lokalne (szablon)
 
 ```bash
 # Klonowanie repozytorium
-git clone [https://github.com/etiaro/weather-accuracy.git](https://github.com/etiaro/weather-accuracy.git)
+git clone https://github.com/etiaro/weather-accuracy.git
 cd weather-accuracy
 
 # Uruchomienie aplikacji (Play Framework / sbt)
@@ -75,3 +84,4 @@ sbt run
 
 # Uruchomienie zestawu testów
 sbt test
+```

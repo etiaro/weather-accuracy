@@ -1,6 +1,8 @@
 # Publiczne i komercyjne API pogodowe (prognozy, obserwacje i archiwa)
 
-Zestawienie źródeł pogody dopasowane do modelu danych z [weather-data.json](weather-data.json) (wersja 1.1), z rozróżnieniem na:
+**W projekcie wykorzystamy wyłącznie darmowe źródła danych.** Katalog opisuje również płatne funkcje dostawców dla porównania. Są one poza zakresem projektu.
+
+Zestawienie źródeł pogody dopasowane do modelu danych z [kontraktu rekordu](README.md#kontrakt-12) (wersja 1.2), z rozróżnieniem na:
 * **prognozy:** `live` (bieżące) oraz `historical` (archiwalne uruchomienia modeli z wyprzedzeniem obliczanym jako `valid_at - issued_at`),
 * **obserwacje:** `observation_actual` (bezpośrednie pomiary ze stacji) vs `observation_interpolated` (reanalizy / siatki / dane syntetyzowane) oraz `live` vs `historical`.
 
@@ -41,7 +43,7 @@ Usługi poniżej udostępniają rzeczywiste pomiary z naziemnych stacji synoptyc
 
 ---
 
-## 3. Macierz możliwości według schematu `weather-data.json`
+## 3. Macierz możliwości według kontraktu rekordu
 
 Legenda: **✅** dostępne (w darmowym planie / otwarcie) · **💰** płatne / trial / add-on · **⚠️** ograniczone / z zastrzeżeniem (patrz szczegóły wyżej) · **❌** brak.
 
