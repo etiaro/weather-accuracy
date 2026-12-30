@@ -1,0 +1,677 @@
+{
+  "schema_version": "1.2",
+  "weather-data": [
+    {
+      "record_type": "observation_actual",
+      "acquisition_mode": "historical",
+      "source": {
+        "provider": "mock-stations",
+        "model_or_network": "sensor",
+        "station_id": "EPWA",
+        "station_name": "Warsaw Chopin Airport"
+      },
+      "location": {
+        "lat": 52.1657,
+        "lon": 20.9671,
+        "elevation_m": 110
+      },
+      "timestamps": {
+        "issued_at": "2026-01-15T00:00:00Z",
+        "valid_at": "2026-01-15T00:00:00Z",
+        "fetched_at": "2026-12-01T00:00:00Z"
+      },
+      "metrics": {
+        "temperature_c": -4,
+        "feels_like_c": -6,
+        "dew_point_c": -9,
+        "humidity_pct": 70,
+        "pressure_msl_hpa": 1018,
+        "pressure_surface_hpa": 1004,
+        "wind": {
+          "speed_ms": 2,
+          "gust_ms": 5,
+          "direction_deg": 0
+        },
+        "precipitation": {
+          "rate_mm_h": 0,
+          "accumulation_1h_mm": 0,
+          "probability_pct": null
+        },
+        "sky": {
+          "cloud_cover_pct": 35,
+          "visibility_m": 10000,
+          "condition_code": "partly_cloudy"
+        },
+        "air_quality": {
+          "pm2_5_ug_m3": null,
+          "pm10_ug_m3": null
+        }
+      },
+      "raw_payload_ref": null
+    },
+    {
+      "record_type": "observation_interpolated",
+      "acquisition_mode": "historical",
+      "source": {
+        "provider": "mock-grid",
+        "model_or_network": "grid",
+        "station_id": "EPWA",
+        "station_name": "Warsaw Chopin Airport"
+      },
+      "location": {
+        "lat": 52.1657,
+        "lon": 20.9671,
+        "elevation_m": 110
+      },
+      "timestamps": {
+        "issued_at": "2026-01-15T00:00:00Z",
+        "valid_at": "2026-01-15T00:00:00Z",
+        "fetched_at": "2026-12-01T00:00:00Z"
+      },
+      "metrics": {
+        "temperature_c": -1,
+        "feels_like_c": -3,
+        "dew_point_c": -6,
+        "humidity_pct": 70,
+        "pressure_msl_hpa": 1018,
+        "pressure_surface_hpa": 1004,
+        "wind": {
+          "speed_ms": 2,
+          "gust_ms": 5,
+          "direction_deg": 0
+        },
+        "precipitation": {
+          "rate_mm_h": 0,
+          "accumulation_1h_mm": 0,
+          "probability_pct": null
+        },
+        "sky": {
+          "cloud_cover_pct": 35,
+          "visibility_m": 10000,
+          "condition_code": "partly_cloudy"
+        },
+        "air_quality": {
+          "pm2_5_ug_m3": null,
+          "pm10_ug_m3": null
+        }
+      },
+      "raw_payload_ref": null
+    },
+    {
+      "record_type": "forecast",
+      "acquisition_mode": "historical",
+      "source": {
+        "provider": "mock-north",
+        "model_or_network": "N1",
+        "station_id": "EPWA",
+        "station_name": "Warsaw Chopin Airport"
+      },
+      "location": {
+        "lat": 52.1657,
+        "lon": 20.9671,
+        "elevation_m": 110
+      },
+      "timestamps": {
+        "issued_at": "2026-01-14T18:00:00Z",
+        "valid_at": "2026-01-15T00:00:00Z",
+        "fetched_at": "2026-12-01T00:00:00Z"
+      },
+      "metrics": {
+        "temperature_c": -5,
+        "feels_like_c": -7,
+        "dew_point_c": -10,
+        "humidity_pct": 70,
+        "pressure_msl_hpa": 1018,
+        "pressure_surface_hpa": 1004,
+        "wind": {
+          "speed_ms": 1.5,
+          "gust_ms": null,
+          "direction_deg": 0
+        },
+        "precipitation": {
+          "rate_mm_h": 0,
+          "accumulation_1h_mm": 0,
+          "probability_pct": 10
+        },
+        "sky": {
+          "cloud_cover_pct": 35,
+          "visibility_m": 10000,
+          "condition_code": "partly_cloudy"
+        },
+        "air_quality": {
+          "pm2_5_ug_m3": null,
+          "pm10_ug_m3": null
+        }
+      },
+      "raw_payload_ref": null
+    },
+    {
+      "record_type": "forecast",
+      "acquisition_mode": "historical",
+      "source": {
+        "provider": "mock-west",
+        "model_or_network": "W1",
+        "station_id": "EPWA",
+        "station_name": "Warsaw Chopin Airport"
+      },
+      "location": {
+        "lat": 52.1657,
+        "lon": 20.9671,
+        "elevation_m": 110
+      },
+      "timestamps": {
+        "issued_at": "2026-01-14T18:00:00Z",
+        "valid_at": "2026-01-15T00:00:00Z",
+        "fetched_at": "2026-12-01T00:00:00Z"
+      },
+      "metrics": {
+        "temperature_c": -2,
+        "feels_like_c": -4,
+        "dew_point_c": -3,
+        "humidity_pct": 93,
+        "pressure_msl_hpa": 1008,
+        "pressure_surface_hpa": 994,
+        "wind": {
+          "speed_ms": 3.0,
+          "gust_ms": 5,
+          "direction_deg": 0
+        },
+        "precipitation": {
+          "rate_mm_h": 2,
+          "accumulation_1h_mm": 2,
+          "probability_pct": 80
+        },
+        "sky": {
+          "cloud_cover_pct": 95,
+          "visibility_m": null,
+          "condition_code": "snow"
+        },
+        "air_quality": {
+          "pm2_5_ug_m3": null,
+          "pm10_ug_m3": null
+        }
+      },
+      "raw_payload_ref": null
+    },
+    {
+      "record_type": "observation_actual",
+      "acquisition_mode": "historical",
+      "source": {
+        "provider": "mock-stations",
+        "model_or_network": "sensor",
+        "station_id": "EPWA",
+        "station_name": "Warsaw Chopin Airport"
+      },
+      "location": {
+        "lat": 52.1657,
+        "lon": 20.9671,
+        "elevation_m": 110
+      },
+      "timestamps": {
+        "issued_at": "2026-01-15T01:00:00Z",
+        "valid_at": "2026-01-15T01:00:00Z",
+        "fetched_at": "2026-12-01T00:00:00Z"
+      },
+      "metrics": {
+        "temperature_c": -4,
+        "feels_like_c": -6,
+        "dew_point_c": -9,
+        "humidity_pct": null,
+        "pressure_msl_hpa": 1018,
+        "pressure_surface_hpa": 1004,
+        "wind": {
+          "speed_ms": 3,
+          "gust_ms": 6,
+          "direction_deg": 15
+        },
+        "precipitation": {
+          "rate_mm_h": 0,
+          "accumulation_1h_mm": 0,
+          "probability_pct": null
+        },
+        "sky": {
+          "cloud_cover_pct": 35,
+          "visibility_m": 10000,
+          "condition_code": "partly_cloudy"
+        },
+        "air_quality": {
+          "pm2_5_ug_m3": null,
+          "pm10_ug_m3": null
+        }
+      },
+      "raw_payload_ref": null
+    },
+    {
+      "record_type": "observation_interpolated",
+      "acquisition_mode": "historical",
+      "source": {
+        "provider": "mock-grid",
+        "model_or_network": "grid",
+        "station_id": "EPWA",
+        "station_name": "Warsaw Chopin Airport"
+      },
+      "location": {
+        "lat": 52.1657,
+        "lon": 20.9671,
+        "elevation_m": 110
+      },
+      "timestamps": {
+        "issued_at": "2026-01-15T01:00:00Z",
+        "valid_at": "2026-01-15T01:00:00Z",
+        "fetched_at": "2026-12-01T00:00:00Z"
+      },
+      "metrics": {
+        "temperature_c": -1,
+        "feels_like_c": -3,
+        "dew_point_c": -6,
+        "humidity_pct": 70,
+        "pressure_msl_hpa": 1018,
+        "pressure_surface_hpa": 1004,
+        "wind": {
+          "speed_ms": 3,
+          "gust_ms": 6,
+          "direction_deg": 15
+        },
+        "precipitation": {
+          "rate_mm_h": 0,
+          "accumulation_1h_mm": 0,
+          "probability_pct": null
+        },
+        "sky": {
+          "cloud_cover_pct": 35,
+          "visibility_m": 10000,
+          "condition_code": "partly_cloudy"
+        },
+        "air_quality": {
+          "pm2_5_ug_m3": null,
+          "pm10_ug_m3": null
+        }
+      },
+      "raw_payload_ref": null
+    },
+    {
+      "record_type": "forecast",
+      "acquisition_mode": "historical",
+      "source": {
+        "provider": "mock-north",
+        "model_or_network": "N1",
+        "station_id": "EPWA",
+        "station_name": "Warsaw Chopin Airport"
+      },
+      "location": {
+        "lat": 52.1657,
+        "lon": 20.9671,
+        "elevation_m": 110
+      },
+      "timestamps": {
+        "issued_at": "2026-01-14T19:00:00Z",
+        "valid_at": "2026-01-15T01:00:00Z",
+        "fetched_at": "2026-12-01T00:00:00Z"
+      },
+      "metrics": {
+        "temperature_c": -4,
+        "feels_like_c": -6,
+        "dew_point_c": -9,
+        "humidity_pct": 70,
+        "pressure_msl_hpa": 1018,
+        "pressure_surface_hpa": 1004,
+        "wind": {
+          "speed_ms": 3.0,
+          "gust_ms": null,
+          "direction_deg": 15
+        },
+        "precipitation": {
+          "rate_mm_h": 0,
+          "accumulation_1h_mm": 0,
+          "probability_pct": 10
+        },
+        "sky": {
+          "cloud_cover_pct": 35,
+          "visibility_m": 10000,
+          "condition_code": "partly_cloudy"
+        },
+        "air_quality": {
+          "pm2_5_ug_m3": null,
+          "pm10_ug_m3": null
+        }
+      },
+      "raw_payload_ref": null
+    },
+    {
+      "record_type": "observation_actual",
+      "acquisition_mode": "historical",
+      "source": {
+        "provider": "mock-stations",
+        "model_or_network": "sensor",
+        "station_id": "EPWA",
+        "station_name": "Warsaw Chopin Airport"
+      },
+      "location": {
+        "lat": 52.1657,
+        "lon": 20.9671,
+        "elevation_m": 110
+      },
+      "timestamps": {
+        "issued_at": "2026-01-15T02:00:00Z",
+        "valid_at": "2026-01-15T02:00:00Z",
+        "fetched_at": "2026-12-01T00:00:00Z"
+      },
+      "metrics": {
+        "temperature_c": -5,
+        "feels_like_c": -7,
+        "dew_point_c": -6,
+        "humidity_pct": null,
+        "pressure_msl_hpa": 1008,
+        "pressure_surface_hpa": 994,
+        "wind": {
+          "speed_ms": 4,
+          "gust_ms": 7,
+          "direction_deg": 30
+        },
+        "precipitation": {
+          "rate_mm_h": 1,
+          "accumulation_1h_mm": 1,
+          "probability_pct": null
+        },
+        "sky": {
+          "cloud_cover_pct": 95,
+          "visibility_m": 5000,
+          "condition_code": "snow"
+        },
+        "air_quality": {
+          "pm2_5_ug_m3": null,
+          "pm10_ug_m3": null
+        }
+      },
+      "raw_payload_ref": null
+    },
+    {
+      "record_type": "observation_interpolated",
+      "acquisition_mode": "historical",
+      "source": {
+        "provider": "mock-grid",
+        "model_or_network": "grid",
+        "station_id": "EPWA",
+        "station_name": "Warsaw Chopin Airport"
+      },
+      "location": {
+        "lat": 52.1657,
+        "lon": 20.9671,
+        "elevation_m": 110
+      },
+      "timestamps": {
+        "issued_at": "2026-01-15T02:00:00Z",
+        "valid_at": "2026-01-15T02:00:00Z",
+        "fetched_at": "2026-12-01T00:00:00Z"
+      },
+      "metrics": {
+        "temperature_c": -2,
+        "feels_like_c": -4,
+        "dew_point_c": -3,
+        "humidity_pct": 93,
+        "pressure_msl_hpa": 1008,
+        "pressure_surface_hpa": 994,
+        "wind": {
+          "speed_ms": 4,
+          "gust_ms": 7,
+          "direction_deg": 30
+        },
+        "precipitation": {
+          "rate_mm_h": 1,
+          "accumulation_1h_mm": 1,
+          "probability_pct": null
+        },
+        "sky": {
+          "cloud_cover_pct": 95,
+          "visibility_m": 5000,
+          "condition_code": "snow"
+        },
+        "air_quality": {
+          "pm2_5_ug_m3": null,
+          "pm10_ug_m3": null
+        }
+      },
+      "raw_payload_ref": null
+    },
+    {
+      "record_type": "forecast",
+      "acquisition_mode": "historical",
+      "source": {
+        "provider": "mock-north",
+        "model_or_network": "N1",
+        "station_id": "EPWA",
+        "station_name": "Warsaw Chopin Airport"
+      },
+      "location": {
+        "lat": 52.1657,
+        "lon": 20.9671,
+        "elevation_m": 110
+      },
+      "timestamps": {
+        "issued_at": "2026-01-14T20:00:00Z",
+        "valid_at": "2026-01-15T02:00:00Z",
+        "fetched_at": "2026-12-01T00:00:00Z"
+      },
+      "metrics": {
+        "temperature_c": -4,
+        "feels_like_c": -6,
+        "dew_point_c": null,
+        "humidity_pct": 93,
+        "pressure_msl_hpa": 1008,
+        "pressure_surface_hpa": 994,
+        "wind": {
+          "speed_ms": 4.5,
+          "gust_ms": null,
+          "direction_deg": 30
+        },
+        "precipitation": {
+          "rate_mm_h": 2,
+          "accumulation_1h_mm": 2,
+          "probability_pct": 80
+        },
+        "sky": {
+          "cloud_cover_pct": 95,
+          "visibility_m": 5000,
+          "condition_code": "snow"
+        },
+        "air_quality": {
+          "pm2_5_ug_m3": null,
+          "pm10_ug_m3": null
+        }
+      },
+      "raw_payload_ref": null
+    },
+    {
+      "record_type": "forecast",
+      "acquisition_mode": "historical",
+      "source": {
+        "provider": "mock-west",
+        "model_or_network": "W1",
+        "station_id": "EPWA",
+        "station_name": "Warsaw Chopin Airport"
+      },
+      "location": {
+        "lat": 52.1657,
+        "lon": 20.9671,
+        "elevation_m": 110
+      },
+      "timestamps": {
+        "issued_at": "2026-01-14T20:00:00Z",
+        "valid_at": "2026-01-15T02:00:00Z",
+        "fetched_at": "2026-12-01T00:00:00Z"
+      },
+      "metrics": {
+        "temperature_c": -5,
+        "feels_like_c": -7,
+        "dew_point_c": -6,
+        "humidity_pct": 93,
+        "pressure_msl_hpa": 1008,
+        "pressure_surface_hpa": 994,
+        "wind": {
+          "speed_ms": 4.0,
+          "gust_ms": 7,
+          "direction_deg": 30
+        },
+        "precipitation": {
+          "rate_mm_h": 1,
+          "accumulation_1h_mm": 1,
+          "probability_pct": 80
+        },
+        "sky": {
+          "cloud_cover_pct": 95,
+          "visibility_m": null,
+          "condition_code": "snow"
+        },
+        "air_quality": {
+          "pm2_5_ug_m3": null,
+          "pm10_ug_m3": null
+        }
+      },
+      "raw_payload_ref": null
+    },
+    {
+      "record_type": "observation_interpolated",
+      "acquisition_mode": "historical",
+      "source": {
+        "provider": "mock-grid",
+        "model_or_network": "grid",
+        "station_id": "EPWA",
+        "station_name": "Warsaw Chopin Airport"
+      },
+      "location": {
+        "lat": 52.1657,
+        "lon": 20.9671,
+        "elevation_m": 110
+      },
+      "timestamps": {
+        "issued_at": "2026-01-15T03:00:00Z",
+        "valid_at": "2026-01-15T03:00:00Z",
+        "fetched_at": "2026-12-01T00:00:00Z"
+      },
+      "metrics": {
+        "temperature_c": -2,
+        "feels_like_c": -4,
+        "dew_point_c": -3,
+        "humidity_pct": 93,
+        "pressure_msl_hpa": 1008,
+        "pressure_surface_hpa": 994,
+        "wind": {
+          "speed_ms": 5,
+          "gust_ms": 8,
+          "direction_deg": 45
+        },
+        "precipitation": {
+          "rate_mm_h": 1,
+          "accumulation_1h_mm": 1,
+          "probability_pct": null
+        },
+        "sky": {
+          "cloud_cover_pct": 95,
+          "visibility_m": 5000,
+          "condition_code": "snow"
+        },
+        "air_quality": {
+          "pm2_5_ug_m3": null,
+          "pm10_ug_m3": null
+        }
+      },
+      "raw_payload_ref": null
+    },
+    {
+      "record_type": "forecast",
+      "acquisition_mode": "historical",
+      "source": {
+        "provider": "mock-north",
+        "model_or_network": "N1",
+        "station_id": "EPWA",
+        "station_name": "Warsaw Chopin Airport"
+      },
+      "location": {
+        "lat": 52.1657,
+        "lon": 20.9671,
+        "elevation_m": 110
+      },
+      "timestamps": {
+        "issued_at": "2026-01-14T21:00:00Z",
+        "valid_at": "2026-01-15T03:00:00Z",
+        "fetched_at": "2026-12-01T00:00:00Z"
+      },
+      "metrics": {
+        "temperature_c": -5,
+        "feels_like_c": -7,
+        "dew_point_c": -6,
+        "humidity_pct": 93,
+        "pressure_msl_hpa": 1008,
+        "pressure_surface_hpa": 994,
+        "wind": {
+          "speed_ms": 5.0,
+          "gust_ms": null,
+          "direction_deg": 45
+        },
+        "precipitation": {
+          "rate_mm_h": 1,
+          "accumulation_1h_mm": 1,
+          "probability_pct": 80
+        },
+        "sky": {
+          "cloud_cover_pct": 95,
+          "visibility_m": 5000,
+          "condition_code": "snow"
+        },
+        "air_quality": {
+          "pm2_5_ug_m3": null,
+          "pm10_ug_m3": null
+        }
+      },
+      "raw_payload_ref": null
+    },
+    {
+      "record_type": "forecast",
+      "acquisition_mode": "historical",
+      "source": {
+        "provider": "mock-west",
+        "model_or_network": "W1",
+        "station_id": "EPWA",
+        "station_name": "Warsaw Chopin Airport"
+      },
+      "location": {
+        "lat": 52.1657,
+        "lon": 20.9671,
+        "elevation_m": 110
+      },
+      "timestamps": {
+        "issued_at": "2026-01-14T21:00:00Z",
+        "valid_at": "2026-01-15T03:00:00Z",
+        "fetched_at": "2026-12-01T00:00:00Z"
+      },
+      "metrics": {
+        "temperature_c": -5,
+        "feels_like_c": -7,
+        "dew_point_c": -6,
+        "humidity_pct": 93,
+        "pressure_msl_hpa": 1008,
+        "pressure_surface_hpa": 994,
+        "wind": {
+          "speed_ms": 5.0,
+          "gust_ms": 8,
+          "direction_deg": 45
+        },
+        "precipitation": {
+          "rate_mm_h": 1,
+          "accumulation_1h_mm": 1,
+          "probability_pct": 80
+        },
+        "sky": {
+          "cloud_cover_pct": 95,
+          "visibility_m": null,
+          "condition_code": "snow"
+        },
+        "air_quality": {
+          "pm2_5_ug_m3": null,
+          "pm10_ug_m3": null
+        }
+      },
+      "raw_payload_ref": null
+    }
+  ]
+}
